@@ -17,15 +17,6 @@ export function findNextConnectedXinputIdentifier(deviceList, position) {
   }
 }
 
-export function getEvdevName(device) {
-  let evdevName = device.name;
-  evdevName = `${device.hidInfo?.manufacturer} ${device.hidInfo?.product}`;
-  if (!evdevName.trim()) {
-    evdevName = device.name;
-  }
-  return evdevName;
-}
-
 export function getFixedOldDeviceSDLName(device) {
   let name = getFixedX360ControllerName(device);
 

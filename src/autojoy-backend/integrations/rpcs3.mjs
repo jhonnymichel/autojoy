@@ -6,11 +6,9 @@ import { user } from "../../common/settings.mjs";
 import {
   getXinputJoystickType,
   getXinputVendorAndProductIds,
-  hardwareInfo,
-  isHardware,
 } from "../../common/joystick.mjs";
 import { createJoystickFromXinputDevice } from "../joystick.mjs";
-import { getEvdevName, getFixedOldDeviceSDLName } from "./shared.mjs";
+import { getFixedOldDeviceSDLName } from "./shared.mjs";
 
 const configTemplates = loaders.yml("config-templates/rpcs3.yml");
 const rpcs3Path = user.paths.rpcs3;
@@ -45,7 +43,6 @@ const playerIdentifiers = [
 const inputHandlers = {
   sdl: "SDL",
   mmJoystick: "MMJoystick",
-  evdev: "Evdev",
 };
 
 // Microphone
@@ -187,64 +184,10 @@ async function addXinputNameToDevices(arr) {
   });
 }
 
-/*
-Wii and PS3 peripherals only work via evdev on Linux.
-
-NAME FIXES AND PREFIXES
-- rpcs3 uses the Evdev device names with a "n. " prefix.
-- eg.: 2. Xbox Series X Controller, 2. DualSense Wireless Controller
-- the number is relative to how many of the same controller is connected.
-- only 2nd + devices get the prefix.
-- there are also some name fixes needed for certain devices.  
-*/
-
-const evdevDevices = [
-  hardwareInfo.harmonixDrumControllerForNintendoWii,
-  hardwareInfo.harmonixDrumControllerForPS3,
-  hardwareInfo.guitarHeroGuitarForPS3,
-];
-
-function shouldUseEvdev(manufacturerId, productId) {
-  if (process.platform !== "linux") {
-    return false;
-  }
-
-  return evdevDevices.some((mmJoystickDevice) =>
-    isHardware({ manufacturerId, productId }, mmJoystickDevice),
-  );
-}
-
-function addEvdevInfo(arr) {
-  if (process.platform !== "linux") {
-    return arr;
-  }
-
-  const counts = {};
-  return arr.map((item) => {
-    counts[item.name] = (counts[item.name] || 0) + 1;
-
-    const isEvdev = shouldUseEvdev(item.raw.vendor, item.raw.product);
-
-    if (!isEvdev) {
-      return item;
-    }
-
-    let evdevName = getEvdevName(item);
-
-    if (counts[item.name] > 1) {
-      evdevName = `${counts[item.name]}. ${evdevName}`;
-    }
-
-    return { ...item, evdevMode: isEvdev, evdevName };
-  });
-}
-
 async function handleSDLJoystickListUpdate(joystickList) {
   // updating device names to match what rpcs3 uses
   const fixedList = await addXinputNameToDevices(
-    appendNumbersToSDLDeviceNames(
-      renameDLSController(addEvdevInfo(joystickList)),
-    ),
+    appendNumbersToSDLDeviceNames(renameDLSController(joystickList)),
   );
 
   const newConfig = {};
@@ -278,9 +221,6 @@ async function handleSDLJoystickListUpdate(joystickList) {
 
         device = mmJoystickDevice;
         handler = inputHandlers.mmJoystick;
-      } else if (joystick.evdevMode) {
-        device = joystick.evdevName;
-        handler = inputHandlers.evdev;
       }
 
       newConfig[identifier].Device = device;

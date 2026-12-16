@@ -349,34 +349,34 @@ XINPUT_ROCKBAND_DRUM_KIT:
     Product ID: 536
   Buddy Device: "Null"
 PS3_GUITARHERO_GUITAR:
-  Handler: Evdev
+  Handler: SDL
   Device: ""
   Config:
-    Left Stick Left: ""
-    Left Stick Down: ""
-    Left Stick Right: ""
-    Left Stick Up: ""
-    Right Stick Left: ""
-    Right Stick Down: ""
-    Right Stick Right: LZ+
-    Right Stick Up: ""
-    Start: TR 2
-    Select: TL 2,Z
-    PS Button: ""
-    Square: A
-    Cross: B
-    Circle: C
-    Triangle: X
-    Left: Hat0 X-
-    Down: Hat0 Y+
-    Right: Hat0 X+
-    Up: Hat0 Y-
-    R1: ""
-    R2: ""
-    R3: Thumb R
-    L1: Y
-    L2: ""
-    L3: Thumb L
+    Left Stick Left: LS X-
+    Left Stick Down: LS Y-
+    Left Stick Right: LS X+
+    Left Stick Up: LS Y+
+    Right Stick Left: RS X-
+    Right Stick Down: RS Y-
+    Right Stick Right: RS X+
+    Right Stick Up: RS Y+
+    Start: Start
+    Select: Back
+    PS Button: "Back&Start,Guide"
+    Square: West
+    Cross: South
+    Circle: East
+    Triangle: North
+    Left: Left
+    Down: Down
+    Right: Right
+    Up: Up
+    R1: RB
+    R2: RT
+    R3: RS
+    L1: LB
+    L2: LT
+    L3: LS
     IR Nose: ""
     IR Tail: ""
     IR Left: ""
@@ -384,19 +384,19 @@ PS3_GUITARHERO_GUITAR:
     Tilt Left: ""
     Tilt Right: ""
     Motion Sensor X:
-      Axis: X
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor Y:
-      Axis: Y
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor Z:
-      Axis: Z
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor G:
-      Axis: RY
+      Axis: ""
       Mirrored: false
       Shift: 0
     Orientation Reset Button: ""
@@ -409,20 +409,20 @@ PS3_GUITARHERO_GUITAR:
     Analog Limiter Toggle Mode: false
     Left Stick Multiplier: 100
     Right Stick Multiplier: 100
-    Left Stick Deadzone: 36
-    Right Stick Deadzone: 140
-    Left Stick Anti-Deadzone: 33
-    Right Stick Anti-Deadzone: 33
+    Left Stick Deadzone: 8000
+    Right Stick Deadzone: 8000
+    Left Stick Anti-Deadzone: 4259
+    Right Stick Anti-Deadzone: 4259
     Left Trigger Threshold: 0
     Right Trigger Threshold: 0
     Left Pad Squircling Factor: 4000
     Right Pad Squircling Factor: 4000
     Color Value R: 0
     Color Value G: 0
-    Color Value B: 0
+    Color Value B: 20
     Blink LED when battery is below 20%: true
     Use LED as a battery indicator: false
-    LED battery indicator brightness: 50
+    LED battery indicator brightness: 10
     Player LED enabled: true
     Large Vibration Motor Multiplier: 100
     Small Vibration Motor Multiplier: 100
@@ -442,34 +442,34 @@ PS3_GUITARHERO_GUITAR:
     Product ID: 256
   Buddy Device: "Null"
 WII_PS3_ROCKBAND_DRUM_KIT:
-  Handler: Evdev
+  Handler: SDL
   Device: "XInput Pad #1"
   Config:
-    Left Stick Left: LX-
-    Left Stick Down: LY+
-    Left Stick Right: LX+
-    Left Stick Up: LY-
-    Right Stick Left: RX-
-    Right Stick Down: RY+
-    Right Stick Right: RX+
-    Right Stick Up: RY-
-    Start: TR 2
-    Select: TL 2
-    PS Button: Mode
-    Square: A
-    Cross: B
-    Circle: C
-    Triangle: X
-    Left: Hat0 X-
-    Down: Hat0 Y+
-    Right: Hat0 X+
-    Up: Hat0 Y-
-    R1: TR
-    R2: RZ+
-    R3: Start
-    L1: Y
-    L2: LZ+
-    L3: Select
+    Left Stick Left: LS X-
+    Left Stick Down: LS Y-
+    Left Stick Right: LS X+
+    Left Stick Up: LS Y+
+    Right Stick Left: RS X-
+    Right Stick Down: RS Y-
+    Right Stick Right: RS X+
+    Right Stick Up: RS Y+
+    Start: Start
+    Select: Back
+    PS Button: "Back&Start,Guide"
+    Square: West
+    Cross: South
+    Circle: East
+    Triangle: North
+    Left: Left
+    Down: Down
+    Right: Right
+    Up: Up
+    R1: RB
+    R2: RT
+    R3: RS
+    L1: LB
+    L2: LT
+    L3: LS
     IR Nose: ""
     IR Tail: ""
     IR Left: ""
@@ -477,19 +477,19 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Tilt Left: ""
     Tilt Right: ""
     Motion Sensor X:
-      Axis: X
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor Y:
-      Axis: Y
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor Z:
-      Axis: Z
+      Axis: ""
       Mirrored: false
       Shift: 0
     Motion Sensor G:
-      Axis: RY
+      Axis: ""
       Mirrored: false
       Shift: 0
     Orientation Reset Button: ""
@@ -502,20 +502,20 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Analog Limiter Toggle Mode: false
     Left Stick Multiplier: 100
     Right Stick Multiplier: 100
-    Left Stick Deadzone: 30
-    Right Stick Deadzone: 30
-    Left Stick Anti-Deadzone: 33
-    Right Stick Anti-Deadzone: 33
+    Left Stick Deadzone: 8000
+    Right Stick Deadzone: 8000
+    Left Stick Anti-Deadzone: 4259
+    Right Stick Anti-Deadzone: 4259
     Left Trigger Threshold: 0
     Right Trigger Threshold: 0
     Left Pad Squircling Factor: 4000
     Right Pad Squircling Factor: 4000
     Color Value R: 0
     Color Value G: 0
-    Color Value B: 0
+    Color Value B: 20
     Blink LED when battery is below 20%: true
     Use LED as a battery indicator: false
-    LED battery indicator brightness: 50
+    LED battery indicator brightness: 10
     Player LED enabled: true
     Large Vibration Motor Multiplier: 100
     Small Vibration Motor Multiplier: 100
