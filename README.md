@@ -33,7 +33,7 @@ Windows and Linux (Tested on Bazzite).
 | CRKD Les Paul (PC Mode)             | ✅              | ✅               | ✅               | ❌               | ❌               |
 | Xbox 360 RB & GH Guitars            | ✅              | ✅               | ✅               | ❌               | ❌               |
 | Santroller Guitars                  | ✅              | ✅               | ✅               | ❌               | ❌               |
-| PS3 GH Guitars                      | ✅ (No Tilt)    | ✅ (No Tilt)     | ✅ (No Tilt)     | ❌               | ❌               |
+| PS3 GH Guitars                      | ✅              | ✅               | ✅ (No Tilt)     | ❌               | ❌               |
 | **Drums**                           |                 |                  |                  |                  |                  |
 | Xbox 360/Wii/PS3 Rock Band Drums \* | ✅              | ✅               | ✅               | ❌               | ❌               |
 | **Regular Gamepads**\*\*            | ✅  | ✅   | ❌ Not Supported | ✅ (Xinput only) | ✅‡ |
@@ -55,10 +55,10 @@ Windows and Linux (Tested on Bazzite).
 | CRKD Les Paul (PC Mode)             | ✅                     | ✅               | ✅               | ❌                | ❌                |
 | Xbox 360 RB & GH Guitars            | ✅                     | ✅               | ✅               | ❌                | ❌                |
 | Santroller Guitars                  | ✅                     | ✅               | ✅               | ❌                | ❌                |
-| PS3 GH Guitars                      | ✅ via Evdev (No Tilt) | ✅ (No Tilt)     | ❌ †             | ❌                | ❌                |
+| PS3 GH Guitars                      | ✅                     | ✅               | ❌ †             | ❌                | ❌                |
 | **Drums**                           |                        |                  |                  |                   |                   |
 | Xbox 360 Rock Band Drums \*         | ✅                     | ✅               | ✅               | ❌                | ❌                |
-| Wii/PS3 Rock Band Drums \*          | ✅ via Evdev           | ✅               | ❌ †             | ❌                | ❌                |
+| Wii/PS3 Rock Band Drums \*          | ✅                     | ✅               | ❌ †             | ❌                | ❌                |
 | **Regular Gamepads**\*\*            | ✅                     | ✅               | ❌ Not Supported | ✅          | ✅ |
 | **Microphones**\*\*\*               | ✅                     | ❌ Not Supported | ✅               | ❌ Not Supported  | ❌ Not Supported  |
 
@@ -68,7 +68,7 @@ Windows and Linux (Tested on Bazzite).
 \*\* Supports any SDL-compatible gamepad.  
 \*\*\* Supports any recording device connected to the computer, including Rock Band/Guitar Hero mics.  
   - It's possible to filter out connected recording devices that you don't want to use. In the tray menu, uncheck unwanted devices.  
-† GHWT:DE runs via Proton on Linux. PS3 and Wii/PS3 instruments use the evdev kernel interface, which Proton does not reliably pass through to Windows applications. These devices are not detected by GHWT:DE as a result.  
+† GHWT:DE runs via Proton on Linux, and Proton does not reliably pass PS3 and Wii/PS3 instruments through to the game. These devices are not detected by GHWT:DE as a result.  
 
 
 
