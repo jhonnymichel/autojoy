@@ -23,6 +23,12 @@ const migrations = [
       resetBindings();
     },
   },
+  {
+    name: "Dropping evdev and mmjoystick usage in favor of SDL for ps3, wii instruments -- overwriting all settings",
+    execute() {
+      resetBindings();
+    },
+  },
 ];
 
 export default migrations;
