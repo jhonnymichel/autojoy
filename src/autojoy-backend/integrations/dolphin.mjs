@@ -2,13 +2,12 @@ import path from "path";
 import fs from "fs";
 import { loaders, savers } from "../../common/file.mjs";
 import { user } from "../../common/settings.mjs";
-import {
-  getXinputJoystickType,
-  getXinputVendorAndProductIds,
-  joystickTypes,
-} from "../../common/joystick.mjs";
-import { createJoystickFromXinputDevice } from "../joystick.mjs";
+import { joystickTypes } from "../../common/joystick.mjs";
 import { getFixedOldDeviceSDLName } from "./shared.mjs";
+import {
+  getConnectedXinputSlots,
+  matchSDLDevicesToXinputSlots,
+} from "./xinput-matching.mjs";
 
 const configTemplates = {
   gamecube: loaders.ini("config-templates/dolphin-gc.ini"),
@@ -65,75 +64,19 @@ async function addXinputNameToDevices(arr) {
     return arr;
   }
 
-  const xinput = await import("xinput-ffi");
-
-  const xinputDevices = [];
-
-  for (
-    let position = 0;
-    position < xinput.constants.XUSER_MAX_COUNT;
-    position++
-  ) {
-    try {
-      const device = await xinput.getCapabilitiesEx(position);
-      xinputDevices.push(createJoystickFromXinputDevice(device));
-    } catch {
-      // either the device is not connected or the xinput device could not be identified and we report it as not connected
-      xinputDevices.push(null);
-    }
-  }
-
-  const assignedXinputIndexes = [];
+  const xinputSlots = await getConnectedXinputSlots();
+  const xinputSlotBySDLDevice = matchSDLDevicesToXinputSlots(arr, xinputSlots);
 
   return arr.map((item) => {
-    const deviceType = item.type;
-    const vendorId = item.raw.vendor;
-    const productId = item.raw.product;
-    const equivalentXinputDeviceIndex = xinputDevices.findIndex(
-      (xinputDevice, index) => {
-        if (!xinputDevice) {
-          return false;
-        }
+    const xinputSlot = xinputSlotBySDLDevice.get(item);
 
-        const xinputDeviceType = getXinputJoystickType(
-          xinputDevice.raw.capabilities.dubType,
-        );
-
-        const { vendorId: xinputVendorId, productId: xinputProductId } =
-          getXinputVendorAndProductIds(
-            xinputDevice.raw.vendorId,
-            xinputDevice.raw.productId,
-          );
-
-        const hasFullMatch =
-          xinputDeviceType === deviceType &&
-          xinputVendorId === vendorId &&
-          xinputProductId === productId;
-
-        const hasVendorAndProduct =
-          xinputVendorId === vendorId && xinputProductId === productId;
-        const hasVendorAndType =
-          xinputDeviceType === deviceType && xinputVendorId === vendorId;
-
-        const hasMatch =
-          (hasFullMatch || hasVendorAndProduct || hasVendorAndType) &&
-          !assignedXinputIndexes.includes(index);
-
-        if (hasMatch) {
-          assignedXinputIndexes.push(index);
-        }
-
-        return hasMatch;
-      },
-    );
-    const isXinput = equivalentXinputDeviceIndex > -1;
-
-    if (isXinput) {
+    if (xinputSlot) {
       return {
         ...item,
-        name: `XInput/${equivalentXinputDeviceIndex}/${getTypeToXinputIdentifier(deviceType)}`,
+        name: `XInput/${xinputSlot.index}/${getTypeToXinputIdentifier(item.type)}`,
       };
     }
+
     return item;
   });
 }
@@ -142,6 +85,7 @@ function getTypeToXinputIdentifier(type) {
   switch (type) {
     case joystickTypes.crkdGuitarPCMode:
     case joystickTypes.xinputGuitar:
+    case joystickTypes.santrollerGuitar:
       return "Device";
     case joystickTypes.xinputRockBandDrumKit:
       return "Drum Kit";

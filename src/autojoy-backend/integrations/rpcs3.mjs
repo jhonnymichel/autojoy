@@ -2,12 +2,11 @@ import path from "path";
 import fs from "fs";
 import { loaders, savers } from "../../common/file.mjs";
 import { user } from "../../common/settings.mjs";
-import {
-  getXinputJoystickType,
-  getXinputVendorAndProductIds,
-} from "../../common/joystick.mjs";
-import { createJoystickFromXinputDevice } from "../joystick.mjs";
 import { getFixedOldDeviceSDLName } from "./shared.mjs";
+import {
+  getConnectedXinputSlots,
+  matchSDLDevicesToXinputSlots,
+} from "./xinput-matching.mjs";
 
 const configTemplates = loaders.yml("config-templates/rpcs3.yml");
 const rpcs3Path = user.paths.rpcs3;
@@ -109,75 +108,23 @@ async function addXinputNameToDevices(arr) {
     return arr;
   }
 
-  const xinput = await import("xinput-ffi");
-
-  const xinputDevices = [];
-
-  for (
-    let position = 0;
-    position < xinput.constants.XUSER_MAX_COUNT;
-    position++
-  ) {
-    try {
-      const device = await xinput.getCapabilitiesEx(position);
-      xinputDevices.push(createJoystickFromXinputDevice(device));
-    } catch {
-      // either the device is not connected or the xinput device could not be identified and we report it as not connected
-      // xinputDevices.push(null);
-    }
-  }
-
-  const assignedXinputIndexes = [];
+  const xinputSlots = await getConnectedXinputSlots();
+  const xinputSlotBySDLDevice = matchSDLDevicesToXinputSlots(arr, xinputSlots);
 
   return arr.map((item) => {
-    const deviceType = item.type;
-    const vendorId = item.raw.vendor;
-    const productId = item.raw.product;
-    const equivalentXinputDeviceIndex = xinputDevices.findIndex(
-      (xinputDevice, index) => {
-        if (!xinputDevice) {
-          return false;
-        }
+    const xinputSlot = xinputSlotBySDLDevice.get(item);
 
-        const xinputDeviceType = getXinputJoystickType(
-          xinputDevice.raw.capabilities.dubType,
-        );
+    if (xinputSlot) {
+      // RPCS3 numbers XInput controllers by connection order, not by XInput slot:
+      // with slots 0 and 2 connected, they are "XInput Controller 1" and "XInput Controller 2".
+      const connectionOrder = xinputSlots.indexOf(xinputSlot) + 1;
 
-        const { vendorId: xinputVendorId, productId: xinputProductId } =
-          getXinputVendorAndProductIds(
-            xinputDevice.raw.vendorId,
-            xinputDevice.raw.productId,
-          );
-
-        const hasFullMatch =
-          xinputDeviceType === deviceType &&
-          xinputVendorId === vendorId &&
-          xinputProductId === productId;
-
-        const hasVendorAndProduct =
-          xinputVendorId === vendorId && xinputProductId === productId;
-        const hasVendorAndType =
-          xinputDeviceType === deviceType && xinputVendorId === vendorId;
-
-        const hasMatch =
-          (hasFullMatch || hasVendorAndProduct || hasVendorAndType) &&
-          !assignedXinputIndexes.includes(index);
-
-        if (hasMatch) {
-          assignedXinputIndexes.push(index);
-        }
-
-        return hasMatch;
-      },
-    );
-    const isXinput = equivalentXinputDeviceIndex > -1;
-
-    if (isXinput) {
       return {
         ...item,
-        name: `XInput Controller ${equivalentXinputDeviceIndex + 1}`,
+        name: `XInput Controller ${connectionOrder}`,
       };
     }
+
     return item;
   });
 }

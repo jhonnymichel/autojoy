@@ -133,10 +133,9 @@ import path from "path";
 import { loaders, savers } from "../../common/file.mjs";
 import { user } from "../../common/settings.mjs";
 import {
-  getXinputJoystickType,
-  getXinputVendorAndProductIds,
-} from "../../common/joystick.mjs";
-import { createJoystickFromXinputDevice } from "../joystick.mjs";
+  getConnectedXinputSlots,
+  matchSDLDevicesToXinputSlots,
+} from "./xinput-matching.mjs";
 
 const configTemplates = loaders.ini("config-templates/eden.ini");
 const configFile = path.resolve(
@@ -181,76 +180,20 @@ async function addXinputTailToDevices(arr) {
     ]),
   );
 
-  const xinputDevices = [];
-  for (
-    let position = 0;
-    position < xinput.constants.XUSER_MAX_COUNT;
-    position++
-  ) {
-    try {
-      const device = await xinput.getCapabilitiesEx(position);
-      xinputDevices.push(createJoystickFromXinputDevice(device));
-    } catch {
-      // either the device is not connected or the xinput device could not be identified and we report it as not connected
-      xinputDevices.push(null);
-    }
-  }
-
-  const assignedXinputIndexes = [];
+  const xinputSlots = await getConnectedXinputSlots();
+  const xinputSlotBySDLDevice = matchSDLDevicesToXinputSlots(arr, xinputSlots);
 
   return arr.map((item) => {
-    const deviceType = item.type;
-    const vendorId = item.raw.vendor;
-    const productId = item.raw.product;
-    const equivalentXinputDeviceIndex = xinputDevices.findIndex(
-      (xinputDevice, index) => {
-        if (!xinputDevice) {
-          return false;
-        }
+    const xinputSlot = xinputSlotBySDLDevice.get(item);
 
-        const xinputDeviceType = getXinputJoystickType(
-          xinputDevice.raw.capabilities.dubType,
-        );
-
-        const { vendorId: xinputVendorId, productId: xinputProductId } =
-          getXinputVendorAndProductIds(
-            xinputDevice.raw.vendorId,
-            xinputDevice.raw.productId,
-          );
-
-        const hasFullMatch =
-          xinputDeviceType === deviceType &&
-          xinputVendorId === vendorId &&
-          xinputProductId === productId;
-
-        const hasVendorAndProduct =
-          xinputVendorId === vendorId && xinputProductId === productId;
-        const hasVendorAndType =
-          xinputDeviceType === deviceType && xinputVendorId === vendorId;
-
-        const hasMatch =
-          (hasFullMatch || hasVendorAndProduct || hasVendorAndType) &&
-          !assignedXinputIndexes.includes(index);
-
-        if (hasMatch) {
-          assignedXinputIndexes.push(index);
-        }
-
-        return hasMatch;
-      },
-    );
-
-    if (equivalentXinputDeviceIndex === -1) {
-      return item;
+    if (xinputSlot) {
+      return {
+        ...item,
+        xinputSubtype: devSubtypeNumberByName[xinputSlot.subtype] ?? 1,
+      };
     }
 
-    const subtypeName =
-      xinputDevices[equivalentXinputDeviceIndex].raw.capabilities.dubType;
-
-    return {
-      ...item,
-      xinputSubtype: devSubtypeNumberByName[subtypeName] ?? 1,
-    };
+    return item;
   });
 }
 
