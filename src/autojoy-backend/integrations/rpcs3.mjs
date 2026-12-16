@@ -1,6 +1,5 @@
 import path from "path";
 import fs from "fs";
-import mmjoystick from "./rpcs3/mmjoystick.mjs";
 import { loaders, savers } from "../../common/file.mjs";
 import { user } from "../../common/settings.mjs";
 import {
@@ -42,7 +41,6 @@ const playerIdentifiers = [
 // the input setting "Handler" option
 const inputHandlers = {
   sdl: "SDL",
-  mmJoystick: "MMJoystick",
 };
 
 // Microphone
@@ -204,34 +202,8 @@ async function handleSDLJoystickListUpdate(joystickList) {
       configTemplates[joystick.type] ?? configTemplates.Empty,
     );
 
-    try {
-      let handler = inputHandlers.sdl;
-      let device = joystick.name;
-
-      if (
-        mmjoystick.shouldUseMMJoystick(
-          joystick.raw.vendor,
-          joystick.raw.product,
-        )
-      ) {
-        const mmJoystickDevice = `Joystick #${mmjoystick.getMMJoystickIndex(
-          joystick.raw.vendor,
-          joystick.raw.product,
-        )}`;
-
-        device = mmJoystickDevice;
-        handler = inputHandlers.mmJoystick;
-      }
-
-      newConfig[identifier].Device = device;
-      newConfig[identifier].Handler = handler;
-    } catch (e) {
-      console.error(
-        "RPCS3 - Device couldn't be configured properly -",
-        joystick.name,
-      );
-      console.error(e);
-    }
+    newConfig[identifier].Device = joystick.name;
+    newConfig[identifier].Handler = inputHandlers.sdl;
   });
 
   savers.yml(newConfig, inputConfigFileName);

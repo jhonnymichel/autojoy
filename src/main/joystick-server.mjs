@@ -55,7 +55,13 @@ export function startServer() {
     logFromJoystickServer(data);
   });
 
-  appProcess.on("exit", (exitCode) => {
+  appProcess.on("exit", (exitCode, signal) => {
+    logFromApp(
+      "Server process exited.",
+      exitCode === null
+        ? `signal: ${signal}`
+        : `code: ${exitCode} (0x${(exitCode >>> 0).toString(16).toUpperCase()})`,
+    );
     dispatch(actions.serverStopped(exitCode));
     appProcess = null;
     restartServer();
@@ -86,7 +92,7 @@ export function restartServer(context) {
     return;
   }
 
-  // if it's an user issued restart or a restart request issued by the joystick server,
+  // if it's an user issued restart,
   // this function might have stopped previously at the killServer call above. (unless server was crashed).
   // the process exit event listener will then call restartServer a second time.
   // in the second call, context won't exist, so we rely on store.state.serverStatus, that was defined
@@ -128,11 +134,6 @@ store.subscribe(() => {
   if (store.state.serverStatus === "pending-user-issued-restart") {
     dispatch(actions.restartingServer({ isUserIssuedRestart: true }));
     restartServer({ userAction: true });
-  }
-
-  if (store.state.serverStatus === "pending-issued-restart") {
-    dispatch(actions.restartingServer({ isUserIssuedRestart: false }));
-    restartServer({ userAction: false });
   }
 });
 

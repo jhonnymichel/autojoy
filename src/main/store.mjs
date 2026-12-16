@@ -31,8 +31,6 @@ const store = {
           return {
             microphoneList: data.filter((d) => d),
           };
-        case "issueRestart":
-          return { serverStatus: "pending-issued-restart" };
         default:
           break;
       }
@@ -57,7 +55,11 @@ const store = {
       };
     },
     serverStopped(exitCode) {
-      if (exitCode === 1) {
+      // exitCode is null when we killed the process ourselves (it has a signal instead).
+      // Any other non-zero code is a crash, including native crashes on Windows, which
+      // exit with NTSTATUS codes like 0xC0000005 / 0xC0000374 rather than 1. Treating
+      // those as manual stops skipped the crash backoff and caused a tight restart loop.
+      if (exitCode !== null && exitCode !== 0) {
         return {
           serverStatus: "crashed",
         };
@@ -200,7 +202,7 @@ const store = {
     },
   },
   __state: {
-    serverStatus: "starting", // pending-install, starting, restarting, running, stopped-manually, crashed, pending-user-issued-restart, pending-issued-restart
+    serverStatus: "starting", // pending-install, starting, restarting, running, stopped-manually, crashed, pending-user-issued-restart
     get openAtLogin() {
       const settings = getSystemSettings();
 

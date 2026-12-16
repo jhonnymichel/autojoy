@@ -31,7 +31,7 @@ async function sdlHandler() {
   const hidDevices = hid.devices();
 
   // TODO: support "Mayflash Wiimote PC Adapter". gotta use "name", not type.
-  // TODO: support "Wii Rock Band Drums". gotta use name, not type + MMJoystick in RPCS3.
+  // TODO: support "Wii Rock Band Drums". gotta use name, not type.
   const gameControllers = devices.filter(
     (device) =>
       device.type === "gamecontroller" ||

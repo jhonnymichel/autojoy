@@ -356,34 +356,34 @@ XINPUT_ROCKBAND_DRUM_KIT:
     Product ID: 536
   Buddy Device: "Null"
 PS3_GUITARHERO_GUITAR:
-  Handler: MMJoystick
-  Device: "Joystick #1"
+  Handler: SDL
+  Device: ""
   Config:
-    Left Stick Left: X-
-    Left Stick Down: Y+
-    Left Stick Right: X+
-    Left Stick Up: Y-
-    Right Stick Left: ""
-    Right Stick Down: Button 8
-    Right Stick Right: Z+
-    Right Stick Up: Button 8
-    Start: Button 10
-    Select: Button 9
-    PS Button: Button 13
-    Square: Button 1
-    Cross: Button 2
-    Circle: Button 3
-    Triangle: Button 4
-    Left: POV Left
-    Down: POV Down
-    Right: POV Right
-    Up: POV Up
-    R1: Button 6
-    R2: Button 8
-    R3: Button 10
-    L1: Button 5
-    L2: Button 7
-    L3: Button 11
+    Left Stick Left: LS X-
+    Left Stick Down: LS Y-
+    Left Stick Right: LS X+
+    Left Stick Up: LS Y+
+    Right Stick Left: RS X-
+    Right Stick Down: RS Y-
+    Right Stick Right: RS X+
+    Right Stick Up: RS Y+
+    Start: Start
+    Select: Back
+    PS Button: "Guide"
+    Square: West
+    Cross: South
+    Circle: East
+    Triangle: North
+    Left: Left
+    Down: Down
+    Right: Right
+    Up: Up
+    R1: RB
+    R2: RT
+    R3: RS
+    L1: LB
+    L2: LT
+    L3: LS
     IR Nose: ""
     IR Tail: ""
     IR Left: ""
@@ -416,24 +416,25 @@ PS3_GUITARHERO_GUITAR:
     Analog Limiter Toggle Mode: false
     Left Stick Multiplier: 100
     Right Stick Multiplier: 100
-    Left Stick Deadzone: 33
-    Right Stick Deadzone: 35
-    Left Stick Anti-Deadzone: 33
-    Right Stick Anti-Deadzone: 33
-    Left Trigger Threshold: 30
-    Right Trigger Threshold: 30
-    Left Pad Squircling Factor: 8000
-    Right Pad Squircling Factor: 8000
+    Left Stick Deadzone: 8000
+    Right Stick Deadzone: 8000
+    Left Stick Anti-Deadzone: 4259
+    Right Stick Anti-Deadzone: 4259
+    Left Trigger Threshold: 0
+    Right Trigger Threshold: 0
+    Left Pad Squircling Factor: 4000
+    Right Pad Squircling Factor: 4000
     Color Value R: 0
     Color Value G: 0
-    Color Value B: 0
+    Color Value B: 20
     Blink LED when battery is below 20%: true
     Use LED as a battery indicator: false
-    LED battery indicator brightness: 50
+    LED battery indicator brightness: 10
     Player LED enabled: true
     Large Vibration Motor Multiplier: 100
     Small Vibration Motor Multiplier: 100
     Switch Vibration Motors: false
+    Vibration Threshold: 63
     Mouse Movement Mode: Relative
     Mouse Deadzone X Axis: 60
     Mouse Deadzone Y Axis: 60
@@ -448,8 +449,8 @@ PS3_GUITARHERO_GUITAR:
     Product ID: 256
   Buddy Device: "Null"
 WII_PS3_ROCKBAND_DRUM_KIT:
-  Handler: MMJoystick
-  Device: "Joystick #7"
+  Handler: SDL
+  Device: "XInput Pad #1"
   Config:
     Left Stick Left: LS X-
     Left Stick Down: LS Y-
@@ -459,23 +460,23 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Right Stick Down: RS Y-
     Right Stick Right: RS X+
     Right Stick Up: RS Y+
-    Start: Button 10
-    Select: Button 9
-    PS Button: Button 13
-    Square: Button 1
-    Cross: Button 2
-    Circle: Button 3
-    Triangle: Button 4
-    Left: POV Left
-    Down: POV Down
-    Right: POV Right
-    Up: POV Up
-    R1: LT
+    Start: Start
+    Select: Back
+    PS Button: "Guide"
+    Square: West
+    Cross: South
+    Circle: East
+    Triangle: North
+    Left: Left
+    Down: Down
+    Right: Right
+    Up: Up
+    R1: RB
     R2: RT
-    R3: Button 12
-    L1: Button 5
+    R3: RS
+    L1: LB
     L2: LT
-    L3: Button 11
+    L3: LS
     IR Nose: ""
     IR Tail: ""
     IR Left: ""
@@ -508,24 +509,25 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Analog Limiter Toggle Mode: false
     Left Stick Multiplier: 100
     Right Stick Multiplier: 100
-    Left Stick Deadzone: 255
-    Right Stick Deadzone: 255
-    Left Stick Anti-Deadzone: 33
-    Right Stick Anti-Deadzone: 33
-    Left Trigger Threshold: 30
-    Right Trigger Threshold: 30
-    Left Pad Squircling Factor: 8000
-    Right Pad Squircling Factor: 8000
+    Left Stick Deadzone: 8000
+    Right Stick Deadzone: 8000
+    Left Stick Anti-Deadzone: 4259
+    Right Stick Anti-Deadzone: 4259
+    Left Trigger Threshold: 0
+    Right Trigger Threshold: 0
+    Left Pad Squircling Factor: 4000
+    Right Pad Squircling Factor: 4000
     Color Value R: 0
     Color Value G: 0
-    Color Value B: 0
+    Color Value B: 20
     Blink LED when battery is below 20%: true
     Use LED as a battery indicator: false
-    LED battery indicator brightness: 50
+    LED battery indicator brightness: 10
     Player LED enabled: true
     Large Vibration Motor Multiplier: 100
     Small Vibration Motor Multiplier: 100
     Switch Vibration Motors: false
+    Vibration Threshold: 63
     Mouse Movement Mode: Relative
     Mouse Deadzone X Axis: 60
     Mouse Deadzone Y Axis: 60
