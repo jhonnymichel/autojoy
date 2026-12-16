@@ -276,7 +276,7 @@ XINPUT_ROCKBAND_DRUM_KIT:
     Right Stick Up: RS Y+
     Start: Start
     Select: Back
-    PS Button: Guide
+    PS Button: "Guide"
     Square: West
     Cross: South
     Circle: East
@@ -285,12 +285,12 @@ XINPUT_ROCKBAND_DRUM_KIT:
     Down: Down
     Right: Right
     Up: Up
-    R1: LT
-    R2: RT
+    R1: ""
+    R2: ""
     R3: RB
     L1: LB
-    L2: LT
-    L3: LS
+    L2: ""
+    L3: RS
     IR Nose: ""
     IR Tail: ""
     IR Left: ""
@@ -362,7 +362,7 @@ PS3_GUITARHERO_GUITAR:
     Right Stick Up: RS Y+
     Start: Start
     Select: Back
-    PS Button: "Back&Start,Guide"
+    PS Button: "Guide"
     Square: West
     Cross: South
     Circle: East
@@ -455,7 +455,7 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Right Stick Up: RS Y+
     Start: Start
     Select: Back
-    PS Button: "Back&Start,Guide"
+    PS Button: "Guide"
     Square: West
     Cross: South
     Circle: East
