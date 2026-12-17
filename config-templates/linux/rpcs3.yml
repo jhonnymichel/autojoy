@@ -456,10 +456,10 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Start: Start
     Select: Back
     PS Button: "Guide"
-    Square: West
+    Square: North
     Cross: South
     Circle: East
-    Triangle: North
+    Triangle: West
     Left: Left
     Down: Down
     Right: Right
