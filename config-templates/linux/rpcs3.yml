@@ -361,12 +361,12 @@ PS3_GUITARHERO_GUITAR:
     Right Stick Right: RS X+
     Right Stick Up: RS Y+
     Start: Start
-    Select: Back
-    PS Button: "Guide"
-    Square: West
+    Select: Back,RB
+    PS Button: Guide
+    Square: North
     Cross: South
     Circle: East
-    Triangle: North
+    Triangle: West
     Left: Left
     Down: Down
     Right: Right
@@ -456,10 +456,10 @@ WII_PS3_ROCKBAND_DRUM_KIT:
     Start: Start
     Select: Back
     PS Button: "Guide"
-    Square: West
+    Square: North
     Cross: South
     Circle: East
-    Triangle: North
+    Triangle: West
     Left: Left
     Down: Down
     Right: Right
