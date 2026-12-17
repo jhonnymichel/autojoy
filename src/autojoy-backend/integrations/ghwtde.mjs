@@ -42,17 +42,19 @@ Forces this prefix by zeroing bytes 1–3 (CRC16(name), plus the always-zero upp
 of "bus"), keeping VID/PID/version and the backend bytes intact.
 The last two bytes differ based on SDL backend: HIDAPI/GameController vs evdev, hence _...010000 vs _...7200 forms
 Because I'm not sure it is safe to trust the SDL backend will be consistent at the OS level, we generate both forms and duplicate the config.
+When the raw GUID already ends in 7200 (e.g. SDL's rawinput driver on Windows), both forms are identical:
+they're deduped so each device consumes a single _N suffix, otherwise the next device with the same GUID
+would be shifted (device 1 taking _0 and _1, device 2 landing on _2 instead of _1).
 */
 function createGameGUIDs(arr) {
-  return arr.map((device) => ({
-    ...device,
-    ghwtdeGUIDs: [
-      device.raw.guid.substring(0, 2) + "000000" + device.raw.guid.substring(8),
-      device.raw.guid.substring(0, 2) +
-        "000000" +
-        device.raw.guid.substring(8).replace(/0000$/, "7200"),
-    ],
-  }));
+  return arr.map((device) => {
+    const gameGUID =
+      device.raw.guid.substring(0, 2) + "000000" + device.raw.guid.substring(8);
+    return {
+      ...device,
+      ghwtdeGUIDs: [...new Set([gameGUID, gameGUID.replace(/0000$/, "7200")])],
+    };
+  });
 }
 
 function appendNumbersToSDLDeviceIds(arr) {
