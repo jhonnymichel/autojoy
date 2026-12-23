@@ -368,7 +368,7 @@ PS3_GUITARHERO_GUITAR:
     Right Stick Right: RS X+
     Right Stick Up: RS Y+
     Start: Start
-    Select: Back
+    Select: Back,RB
     PS Button: "Guide"
     Square: West
     Cross: South

@@ -55,18 +55,6 @@ function renameDLSController(arr) {
   return arr.map((item) => {
     let name = item.name;
 
-    // specific name fixes for rpcs3 SDL device names, on windows.
-    switch (name) {
-      case "PS5 Controller":
-        name = "DualSense Wireless Controller";
-        break;
-      case "Controller (Xbox 360 Wireless Receiver for Windows)":
-        name = "Xbox 360 Wireless Controller";
-        break;
-      default:
-        break;
-    }
-
     name = getFixedOldDeviceSDLName(item);
 
     return { ...item, name };

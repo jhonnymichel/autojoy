@@ -18,7 +18,7 @@ export function findNextConnectedXinputIdentifier(deviceList, position) {
 }
 
 export function getFixedOldDeviceSDLName(device) {
-  let name = getFixedX360ControllerName(device);
+  let name = device.name;
 
   if (
     device.hidInfo?.manufacturer?.includes(
@@ -30,21 +30,6 @@ export function getFixedOldDeviceSDLName(device) {
   }
 
   return name;
-}
-
-function getFixedX360ControllerName(device) {
-  if (process.platform === "linux") {
-    const hhdDetected = detectHandheldDaemon();
-    if (hhdDetected && device.raw.version === 1) {
-      // on handheld-daemon virtual controllers, we can use name as-is".
-      // the version 1 is the strongest indication of a virtual Xbox 360 controller.
-      return device.name;
-    }
-
-    return device.name.replace("Xbox 360", "X360");
-  }
-
-  return device.name;
 }
 
 // Detects presence of Handheld Daemon,
