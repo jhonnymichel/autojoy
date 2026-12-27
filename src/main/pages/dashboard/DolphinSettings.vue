@@ -1,29 +1,30 @@
 <template>
   <div class="connected-devices">
-    <h3>Dolphin Wiimote Mode</h3>
-    <div class="input-container">
-      <input
+    <h3 id="wiimote-mode-title">Dolphin Wiimote Mode</h3>
+    <InlineFieldSet aria-labelledby="wiimote-mode-title">
+      <RadioButton
         id="wiimote-mode-emulated"
-        type="radio"
+        name="wiimote-mode"
         value="emulated"
-        :checked="props.mode === 'emulated'"
-        @change="setMode('emulated')"
+        label="Emulated Controller"
+        :model-value="props.mode"
+        @update:model-value="setMode"
       />
-      <label for="wiimote-mode-emulated">Emulated Controller</label>
-    </div>
-    <div class="input-container">
-      <input
+      <RadioButton
         id="wiimote-mode-real"
-        type="radio"
+        name="wiimote-mode"
         value="real"
-        :checked="props.mode === 'real'"
-        @change="setMode('real')"
+        label="Real Wiimote (Dolphin Bar)"
+        :model-value="props.mode"
+        @update:model-value="setMode"
       />
-      <label for="wiimote-mode-real">Real Wiimote (Dolphin Bar)</label>
-    </div>
+    </InlineFieldSet>
   </div>
 </template>
 <script setup>
+import InlineFieldSet from "../lib/form/InlineFieldSet.vue";
+import RadioButton from "../lib/form/RadioButton.vue";
+
 const props = defineProps({
   mode: {
     type: String,

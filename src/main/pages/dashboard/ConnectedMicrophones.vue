@@ -21,7 +21,7 @@
     </EmptyState>
     <ContentCard v-else-if="props.manageMicrophones">
       <template #heading>
-        <FormSectionTitle>
+        <FormSectionTitle id="filter-microphones">
           <template #title>Filter Microphones</template>
           <template #description
             >Uncheck microphones you wish NOT to use in games.</template
@@ -29,7 +29,10 @@
         </FormSectionTitle>
       </template>
       <template #content>
-        <FieldSet>
+        <FieldSet
+          aria-labelledby="filter-microphones-title"
+          aria-describedby="filter-microphones-description"
+        >
           <CheckBox
             v-for="(mic, index) in props.microphones"
             :id="`manage-microphones-${mic.name}-${index}`"
