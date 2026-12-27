@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-4">
-    <h2>Connected Joysticks</h2>
+    <SectionDivider heading="h1">Connected Joysticks</SectionDivider>
     <div
       v-if="props.joysticks.length === 0"
       class="relative w-full h-52 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-12 text-center hover:border-gray-400 focus:outline-2 focus:outline-offset-2 focus:outline-indigo-600 dark:border-white/15 dark:hover:border-white/25 dark:focus:outline-indigo-500"
@@ -54,6 +54,7 @@ import { getHardwareInfo, joystickTypes } from "../../../common/joystick.mjs";
 import BadgeElement from "../lib/BadgeElement.vue";
 import ItemList from "../lib/ItemList.vue";
 import ItemListContainer from "../lib/ItemListContainer.vue";
+import SectionDivider from "../lib/SectionDivider.vue";
 
 const props = defineProps({
   joysticks: {

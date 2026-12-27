@@ -1,5 +1,5 @@
 <template>
-  <h2>Help</h2>
+  <SectionDivider :heading="h1">Help</SectionDivider>
   <div class="mt-6 space-y-6">
     <ContentCard>
       <template #heading>
@@ -162,6 +162,7 @@ import { usePlatform } from "./lib/composables";
 import { ref } from "vue";
 import HowToAccordion from "./lib/HowToAccordion.vue";
 import disableSteamVideo from "./assets/disable-steam-input-instructions.mp4";
+import SectionDivider from "./lib/SectionDivider.vue";
 
 const router = useRouter();
 const platform = usePlatform();
