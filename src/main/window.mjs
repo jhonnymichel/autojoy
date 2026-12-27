@@ -43,6 +43,8 @@ function createMainWindow() {
     resizable: true,
     icon: path.resolve(rootdir, "assets/tray.png"),
     show: false, // Don't show the window immediately,
+    width: 1024,
+    height: 768,
     title: "Autojoy",
     webPreferences: {
       preload: path.resolve(rootdir, "src/main/pages/preload.cjs"),
@@ -61,8 +63,8 @@ export function createLogsWindow() {
     logsWindow = new BrowserWindow({
       autoHideMenuBar: true,
       resizable: true,
-      width: 900,
-      height: 600,
+      width: 1024,
+      height: 768,
       icon: path.resolve(rootdir, "assets/tray.png"),
       show: false,
       webPreferences: {
