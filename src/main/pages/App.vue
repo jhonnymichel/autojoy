@@ -1,8 +1,13 @@
-<template>
-  <RootLayout v-if="ready">
+<template v-if="ready">
+  <SetupLayout v-if="isSetup">
     <template #sidebar-content>
-      <SetupNav v-if="isSetup" />
-      <MainNav v-else />
+      <SetupNav />
+    </template>
+    <template #main-content><RouterView /></template>
+  </SetupLayout>
+  <RootLayout v-else>
+    <template #sidebar-content>
+      <MainNav />
     </template>
     <template #main-content><RouterView /></template>
   </RootLayout>
@@ -14,6 +19,7 @@ import { ref, onMounted } from "vue";
 import SetupNav from "./setup/SetupNav.vue";
 import { useRouter } from "vue-router";
 import RootLayout from "./layout/RootLayout.vue";
+import SetupLayout from "./layout/SetupLayout.vue";
 
 const isSetup = ref(false);
 const ready = ref(false);
@@ -30,35 +36,3 @@ onMounted(toggleTutorial);
 const router = useRouter();
 router.afterEach(toggleTutorial);
 </script>
-
-<style>
-/* .page {
-  background: #ddd;
-  color: #444;
-  height: 100vh;
-  display: flex;
-  flex-direction: row;
-}
-
-.page.setup {
-  flex-direction: column;
-}
-
-.page.setup main {
-  flex: 1;
-  overflow: auto;
-}
-
-.content {
-  max-width: 1200px;
-  margin: auto;
-  width: calc(100% - 40px);
-  padding: 20px;
-}
-
-main {
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-} */
-</style>
