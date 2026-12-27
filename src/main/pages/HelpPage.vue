@@ -14,9 +14,10 @@
             1. Most emulators and games need to be restarted after joystick
             settings are updated.
           </p>
+          <p class="my-0!">2. You might need to update the emulator.</p>
           <div class="flex items-start gap-4 text-left">
             <p class="my-0! flex-1">
-              2. If launching games or emulators through steam, Steam Input must
+              3. If launching games or emulators through steam, Steam Input must
               be disabled.
             </p>
             <div class="shrink-0">
