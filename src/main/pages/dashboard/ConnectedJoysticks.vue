@@ -48,6 +48,7 @@ const props = defineProps({
 
 const icons = {
   gamepad: "gamepad-icon.png",
+  dualsense: "dualsense-icon.png",
   guitar: "guitar-icon.png",
   drums: "drums-icon.png",
 };
@@ -71,6 +72,16 @@ const badges = {
   },
 };
 
+function isPlaystationJoystick(joystick) {
+  const name = joystick.name?.toLowerCase() ?? "";
+  return (
+    name.includes("playstation") ||
+    name.includes("sony computer") ||
+    name.includes("dualshock") ||
+    name.includes("dualsense")
+  );
+}
+
 function getBadge(joystick) {
   const name = getName(joystick).toLowerCase();
   if (name.includes("xbox")) {
@@ -85,12 +96,7 @@ function getBadge(joystick) {
     return badges.wii;
   }
 
-  if (
-    name.includes("playstation") ||
-    name.includes("sony computer") ||
-    name.includes("dualshock") ||
-    name.includes("dualsense")
-  ) {
+  if (isPlaystationJoystick(joystick)) {
     return badges.ps;
   }
 
@@ -98,6 +104,10 @@ function getBadge(joystick) {
 }
 
 function getIcon(joystick) {
+  if (isPlaystationJoystick(joystick)) {
+    return icons.dualsense;
+  }
+
   switch (joystick.type) {
     case joystickTypes.crkdGuitarPCMode:
     case joystickTypes.ps3GuitarHeroGuitar:
