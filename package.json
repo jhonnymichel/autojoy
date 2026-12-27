@@ -64,6 +64,8 @@
     "yaml": "^2.4.0"
   },
   "dependencies": {
+    "@headlessui/vue": "^1.7.23",
+    "@heroicons/vue": "^2.2.0",
     "@kmamal/sdl": "^0.11.13",
     "@tailwindcss/vite": "^4.3.5",
     "node-hid": "^3.2.0",

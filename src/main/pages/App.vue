@@ -1,13 +1,11 @@
 <template>
-  <div v-if="ready" class="page" :class="{ setup: isSetup }">
-    <SetupNav v-if="isSetup" />
-    <MainNav v-else />
-    <main>
-      <div class="content">
-        <RouterView />
-      </div>
-    </main>
-  </div>
+  <RootLayout v-if="ready">
+    <template #sidebar-content>
+      <SetupNav v-if="isSetup" />
+      <MainNav v-else />
+    </template>
+    <template #main-content><RouterView /></template>
+  </RootLayout>
 </template>
 
 <script setup>
@@ -15,6 +13,7 @@ import MainNav from "./lib/MainNav.vue";
 import { ref, onMounted } from "vue";
 import SetupNav from "./setup/SetupNav.vue";
 import { useRouter } from "vue-router";
+import RootLayout from "./layout/RootLayout.vue";
 
 const isSetup = ref(false);
 const ready = ref(false);
