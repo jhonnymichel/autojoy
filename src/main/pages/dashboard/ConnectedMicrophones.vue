@@ -1,40 +1,50 @@
 <template>
   <div class="connected-devices">
-    <h3>Connected Microphones</h3>
-    <div v-if="props.manageMicrophones">
-      <div v-if="props.microphones.length === 0">
-        <p>No microphones connected.</p>
-      </div>
+    <SectionDivider heading="h3">Microphones</SectionDivider>
+
+    <div class="flex justify-center">
+      <FieldSet>
+        <CheckBox
+          id="manage-microphones"
+          label="Use Microphones"
+          :model-value="props.manageMicrophones"
+          description="Enable to auto-configure microphones in RPCS3 and GHWT:DE."
+          @update:model-value="toggleMicrophoneManagement()"
+        />
+      </FieldSet>
     </div>
-    <div class="input-container">
-      <input
-        id="manage-microphones"
-        type="checkbox"
-        :checked="props.manageMicrophones"
-        @click="toggleMicrophoneManagement()"
-      />
-      <label for="manage-microphones">Use Microphones</label>
-    </div>
-    <div>
-      <ul>
-        <li v-for="(mic, index) in props.microphones" :key="index">
-          <input
+    <ContentCard v-if="props.manageMicrophones">
+      <template #heading>
+        <FormSectionTitle>
+          <template #title>Filter Microphones</template>
+          <template #description
+            >Uncheck microphones you wish NOT to use in games.</template
+          >
+        </FormSectionTitle>
+      </template>
+      <template #content>
+        <FieldSet>
+          <CheckBox
+            v-for="(mic, index) in props.microphones"
             :id="`manage-microphones-${mic.name}-${index}`"
-            type="checkbox"
-            :checked="checkMicrophoneInUse(mic, index)"
-            @click="toggleMicrophoneInUse(mic, index)"
+            :key="index"
+            :label="mic.name"
+            :model-value="checkMicrophoneInUse(mic, index)"
+            @update:model-value="toggleMicrophoneInUse(mic, index)"
           />
-          <label :for="`manage-microphones-${mic.name}-${index}`">{{
-            mic.name
-          }}</label>
-        </li>
-      </ul>
-    </div>
+        </FieldSet>
+      </template>
+    </ContentCard>
   </div>
 </template>
 <script setup>
 import { toRaw } from "vue";
 import { isMicrophoneInUse } from "../../../common/device-filters.mjs";
+import CheckBox from "../lib/form/CheckBox.vue";
+import SectionDivider from "../lib/SectionDivider.vue";
+import FieldSet from "../lib/form/FieldSet.vue";
+import FormSectionTitle from "../lib/form/FormSectionTitle.vue";
+import ContentCard from "../lib/ContentCard.vue";
 
 const props = defineProps({
   microphones: {
