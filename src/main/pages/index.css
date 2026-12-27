@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+
+html {
+  @apply h-full bg-white dark:bg-gray-900;
+}
+
+body {
+  @apply h-full;
+}
+
+* {
+    font-family: sans-serif;
+}

@@ -33,7 +33,7 @@ router.afterEach(toggleTutorial);
 </script>
 
 <style>
-.page {
+/* .page {
   background: #ddd;
   color: #444;
   height: 100vh;
@@ -61,5 +61,5 @@ main {
   width: 100%;
   height: 100%;
   overflow: auto;
-}
+} */
 </style>
