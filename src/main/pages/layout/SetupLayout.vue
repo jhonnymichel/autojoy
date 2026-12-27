@@ -1,7 +1,7 @@
 <template>
   <div class="flex h-screen flex-col">
     <!-- Static sidebar for desktop -->
-    <div class="flex w-48 h-full flex-col dark:bg-gray-900 shrink-0">
+    <div class="flex w-full dark:bg-gray-900 shrink-0">
       <!-- Sidebar component, swap this element with another sidebar if you like -->
       <slot name="sidebar-content"></slot>
     </div>
