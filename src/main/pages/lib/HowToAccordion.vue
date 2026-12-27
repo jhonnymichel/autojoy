@@ -52,7 +52,6 @@ watch(
 <style scoped>
 .instructions-panel {
   overflow: hidden;
-  padding: 10px;
 }
 
 .instructions-panel video {

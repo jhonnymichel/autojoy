@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex grow flex-col overflow-y-auto border-r border-gray-200 bg-white p-6 dark:border-white/10 dark:bg-black/10"
+    class="flex grow flex-col overflow-y-auto border-r border-gray-200 bg-stone-100 p-6 dark:border-white/10 dark:bg-black/10"
   >
     <nav>
       <ul role="list" class="-mx-2 space-y-1">
