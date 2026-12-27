@@ -5,7 +5,7 @@
       <!-- Sidebar component, swap this element with another sidebar if you like -->
       <slot name="sidebar-content"></slot>
     </div>
-    <main class="flex-1 w-full h-full overflow-auto">
+    <main tabindex="-1" class="flex-1 w-full h-full overflow-auto outline-none">
       <div class="p-4 sm:p-6 lg:p-8">
         <slot name="main-content"></slot>
       </div>

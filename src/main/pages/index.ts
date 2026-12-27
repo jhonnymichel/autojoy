@@ -1,6 +1,6 @@
 import "./index.css";
-import { createApp } from "vue";
-import { createRouter, createWebHashHistory } from "vue-router";
+import { createApp, nextTick } from "vue";
+import { createRouter, createWebHashHistory, START_LOCATION } from "vue-router";
 import App from "./App.vue";
 import IndexPage from "./IndexPage.vue";
 import PathsPage from "./PathsPage.vue";
@@ -28,6 +28,14 @@ async function start() {
   const router = createRouter({
     history: createWebHashHistory(),
     routes,
+  });
+
+  // Move focus to the new page, so keyboard and screen reader users start there
+  router.afterEach(async (_to, from, failure) => {
+    // skip failed navigations and the app's initial load
+    if (failure || from === START_LOCATION) return;
+    await nextTick();
+    document.querySelector("main")?.focus();
   });
 
   createApp(App).use(router).mount("#app");
