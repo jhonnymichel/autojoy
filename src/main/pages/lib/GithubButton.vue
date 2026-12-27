@@ -1,12 +1,6 @@
 <template>
   <button
-    class="github-button"
-    :class="{
-      secondary,
-      red: error,
-      loading,
-    }"
-    :disabled="disabled || loading"
+    class="inline-flex items-center gap-x-2 rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 bg-white text-gray-900! inset-ring inset-ring-gray-300 hover:bg-gray-100"
     :type="type"
     @click="$emit('click')"
   >
@@ -21,39 +15,6 @@ import { defineEmits } from "vue";
 
 defineProps({
   type: { type: String, default: "button" },
-  secondary: { type: Boolean, default: false },
-  error: { type: Boolean, default: false },
-  loading: { type: Boolean, default: false },
-  disabled: { type: Boolean, default: false },
 });
 defineEmits(["click"]);
 </script>
-
-<style scoped>
-.github-button {
-  border-radius: 2px;
-  padding: 6px 10px;
-  background: white;
-  color: black;
-  font-weight: 600;
-  border: none;
-  text-transform: uppercase;
-  transition: filter 150ms;
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-.github-button:hover {
-  filter: brightness(0.95);
-}
-
-.github-button:disabled {
-  background: #888;
-  cursor: not-allowed;
-}
-
-span {
-  display: inline-flex;
-}
-</style>

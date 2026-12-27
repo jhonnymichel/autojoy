@@ -1,10 +1,13 @@
 <template>
   <button
-    class="action-button"
+    class="inline-flex items-center gap-x-2 rounded-md bg-indigo-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-indigo-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 dark:bg-indigo-500 dark:shadow-none dark:hover:bg-indigo-400 dark:focus-visible:outline-indigo-500"
     :class="{
-      secondary,
-      red: error,
-      loading,
+      'bg-white! text-gray-900! inset-ring inset-ring-gray-300 hover:bg-gray-50! dark:bg-white/10! dark:text-white! dark:shadow-none! dark:inset-ring-white/5! dark:hover:bg-white/20!':
+        secondary && !error,
+      'bg-red-700/80! text-white! hover:bg-red-700/70! focus-visible:outline-red-700! dark:bg-red-600/80! dark:hover:bg-red-500/80! dark:focus-visible:outline-red-600!':
+        error,
+      'cursor-progress': loading,
+      'cursor-not-allowed opacity-50': disabled || loading,
     }"
     :disabled="disabled || loading"
     :type="type"
@@ -25,41 +28,3 @@ defineProps({
 });
 defineEmits(["click"]);
 </script>
-
-<style scoped>
-.action-button {
-  border-radius: 2px;
-  padding: 10px;
-  background: #04cc90;
-  color: white;
-  font-weight: 600;
-  border: none;
-  text-transform: uppercase;
-  transition: filter 150ms;
-  flex-shrink: 0;
-}
-.action-button:hover {
-  filter: brightness(0.95);
-}
-.action-button.secondary {
-  padding: 10px;
-  background: #ffffff;
-  color: #222;
-  font-weight: 600;
-  border: none;
-  text-transform: uppercase;
-}
-.action-button.red {
-  background: #cc0404;
-  margin-left: auto;
-}
-
-.action-button:disabled {
-  background: #888;
-  cursor: not-allowed;
-}
-
-.action-button.loading {
-  cursor: progress;
-}
-</style>
