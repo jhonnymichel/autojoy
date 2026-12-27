@@ -1,6 +1,6 @@
 <template>
   <button
-    class="inline-flex items-center gap-x-2 rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 bg-white text-gray-900! inset-ring inset-ring-gray-300 hover:bg-gray-100"
+    class="inline-flex items-center gap-x-2 rounded-md px-3.5 py-2.5 text-sm font-semibold shadow-xs focus-ring bg-white text-gray-900! inset-ring inset-ring-gray-300 hover:bg-gray-100"
     :type="type"
     @click="$emit('click')"
   >

@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center">
+  <div class="flex items-center px-5 py-3 focus-within-bg">
     <input
       :id="id"
       v-model="selected"

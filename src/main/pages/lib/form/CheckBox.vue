@@ -1,5 +1,5 @@
 <template>
-  <div class="flex gap-3">
+  <div class="flex gap-3 py-3 px-5 focus-within-bg">
     <div class="flex h-6 shrink-0 items-center">
       <div class="group grid size-4 grid-cols-1">
         <input
@@ -39,7 +39,7 @@
       <p
         v-if="description"
         :id="`${id}-description`"
-        class="text-gray-500! mt-0! dark:text-gray-400!"
+        class="text-gray-500! mt-0! mb-0! dark:text-gray-400!"
       >
         {{ description }}
       </p>

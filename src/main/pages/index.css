@@ -30,3 +30,43 @@ h3 {
 p {
   @apply my-4 text-sm font-normal text-gray-900 dark:text-gray-100;
 }
+
+@theme {
+  --animate-bg-blink: bg-blink 2s ease-in-out infinite;
+  --animate-ring-blink: ring-blink 2s ease-in-out infinite;
+
+  @keyframes bg-blink {
+    50% {
+      background-color: var(--blink-color);
+    }
+  }
+
+  @keyframes ring-blink {
+    50% {
+      outline-color: oklch(from var(--focus-ring-color) l c h / 25%);
+    }
+  }
+}
+
+:root {
+  /* no --alpha() here: it compiles to color-mix(), which Electron 29 can't animate */
+  --blink-color: oklch(86.9% 0.005 56.366 / 25%); /* stone-300 */
+  --focus-ring-color: var(--color-indigo-600);
+
+  @variant dark {
+    --blink-color: oklch(35.9% 0.144 278.697 / 25%); /* indigo-900 */
+    --focus-ring-color: var(--color-indigo-500);
+  }
+}
+
+@utility focus-within-bg {
+  &:focus-within {
+    @apply inset-ring inset-ring-stone-300 bg-stone-300 dark:inset-ring-indigo-900 dark:bg-indigo-900 animate-bg-blink rounded-md ;
+  }
+}
+
+@utility focus-ring {
+  &:focus-visible {
+    @apply outline-4 outline-offset-2 outline-(--focus-ring-color) animate-ring-blink;
+  }
+}
