@@ -1,8 +1,8 @@
 <template>
   <div class="connected-devices">
-    <SectionDivider heading="h3">Microphones</SectionDivider>
+    <h3>Microphones</h3>
 
-    <div class="flex justify-center">
+    <div class="flex">
       <FieldSet>
         <CheckBox
           id="manage-microphones"
@@ -13,7 +13,13 @@
         />
       </FieldSet>
     </div>
-    <ContentCard v-if="props.manageMicrophones">
+    <EmptyState
+      v-if="props.manageMicrophones && props.microphones.length === 0"
+      icon-path="M24 6a6 6 0 0 1 6 6v10a6 6 0 0 1-12 0V12a6 6 0 0 1 6-6ZM12 22a12 12 0 0 0 24 0M24 34v8M17 42h14M12 4l24 40"
+    >
+      No microphone connected.
+    </EmptyState>
+    <ContentCard v-else-if="props.manageMicrophones">
       <template #heading>
         <FormSectionTitle>
           <template #title>Filter Microphones</template>
@@ -41,10 +47,10 @@
 import { toRaw } from "vue";
 import { isMicrophoneInUse } from "../../../common/device-filters.mjs";
 import CheckBox from "../lib/form/CheckBox.vue";
-import SectionDivider from "../lib/SectionDivider.vue";
 import FieldSet from "../lib/form/FieldSet.vue";
 import FormSectionTitle from "../lib/form/FormSectionTitle.vue";
 import ContentCard from "../lib/ContentCard.vue";
+import EmptyState from "../lib/EmptyState.vue";
 
 const props = defineProps({
   microphones: {

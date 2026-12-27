@@ -1,5 +1,5 @@
 <template>
-  <SectionDivider :heading="h1">Help</SectionDivider>
+  <h1>Help</h1>
   <div class="mt-6 space-y-6">
     <ContentCard>
       <template #heading>
