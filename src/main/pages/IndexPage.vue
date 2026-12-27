@@ -147,7 +147,3 @@ function dismissSteamInputNotice() {
   });
 }
 </script>
-
-<style scoped>
-/* Accordion styles handled by HowToAccordion component */
-</style>
