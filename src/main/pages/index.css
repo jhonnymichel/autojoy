@@ -60,7 +60,7 @@ p {
 }
 
 @utility focus-within-bg {
-  &:focus-within {
+  &:has(:focus-visible) {
     @apply inset-ring inset-ring-stone-300 bg-stone-300 dark:inset-ring-indigo-900 dark:bg-indigo-900 animate-bg-blink rounded-md ;
   }
 }
