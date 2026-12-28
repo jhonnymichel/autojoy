@@ -35,7 +35,9 @@ async function start() {
     // skip failed navigations and the app's initial load
     if (failure || from === START_LOCATION) return;
     await nextTick();
-    document.querySelector("main")?.focus();
+    const main = document.querySelector("main");
+    main?.focus();
+    main?.scrollTo(0, 0);
   });
 
   createApp(App).use(router).mount("#app");
