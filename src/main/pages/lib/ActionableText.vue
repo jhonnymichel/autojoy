@@ -1,10 +1,19 @@
 <template>
-  <div class="actionable-text" :class="{ cols: useCols }">
-    <p>
-      <slot name="text"></slot>
-    </p>
-    <div>
-      <slot name="action"></slot>
+  <div>
+    <h2
+      class="text-base/7! font-semibold! text-gray-900! dark:text-white! mb-0!"
+    >
+      <slot name="title"></slot>
+    </h2>
+    <div class="flex items-start gap-2.5 text-left">
+      <p
+        class="flex-2 mt-0! text-sm/6! text-gray-600! dark:text-gray-400! mb-0!"
+      >
+        <slot name="text"></slot>
+      </p>
+      <div :class="useCols ? 'flex-1' : 'flex-none'">
+        <slot name="action"></slot>
+      </div>
     </div>
   </div>
 </template>
@@ -16,27 +25,3 @@ defineProps({
   },
 });
 </script>
-
-<style scoped>
-.actionable-text {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  gap: 10px;
-  text-align: left;
-}
-
-.actionable-text div {
-  flex: none;
-  flex-shrink: 0;
-}
-
-.actionable-text p {
-  margin-top: 0px;
-  flex: 2;
-}
-
-.actionable-text.cols div {
-  flex: 1;
-}
-</style>

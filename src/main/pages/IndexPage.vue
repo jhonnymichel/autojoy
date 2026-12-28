@@ -79,6 +79,16 @@
     </template>
   </MessageBanner>
 
+  <ActionableText class="mb-3">
+    <template #title>Sync Input Settings</template>
+    <template #text
+      >Emulators and games settings are synced automatically. If needed, you can
+      manually sync them here.</template
+    >
+    <template #action>
+      <ActionButton @click="syncSettings()">Sync Manually</ActionButton>
+    </template>
+  </ActionableText>
   <ConnectedJoysticks :joysticks="storeState.joystickList ?? []" />
   <ConnectedMicrophones
     :microphones="storeState.microphoneList ?? []"
@@ -89,17 +99,6 @@
     v-if="storeState.paths?.dolphin"
     :mode="storeState.dolphinWiimoteMode ?? 'emulated'"
   />
-  <h3>Sync Input Settings</h3>
-
-  <ActionableText>
-    <template #text
-      >Emulators and games settings are synced automatically. If needed, you can
-      manually sync them here.</template
-    >
-    <template #action>
-      <ActionButton @click="syncSettings()">Sync Manually</ActionButton>
-    </template>
-  </ActionableText>
 </template>
 
 <script setup>

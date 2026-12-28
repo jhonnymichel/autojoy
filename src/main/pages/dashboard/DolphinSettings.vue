@@ -1,6 +1,6 @@
 <template>
-  <div class="connected-devices">
-    <h3 id="wiimote-mode-title">Dolphin Wiimote Mode</h3>
+  <div>
+    <h3 id="wiimote-mode-title" class="mb-3!">Dolphin Wiimote Mode</h3>
     <InlineFieldSet aria-labelledby="wiimote-mode-title">
       <RadioButton
         id="wiimote-mode-emulated"
