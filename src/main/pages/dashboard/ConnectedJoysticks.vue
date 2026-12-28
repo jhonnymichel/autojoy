@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-4">
+  <div class="space-y-3">
     <h1>Joysticks</h1>
     <EmptyState
       v-if="props.joysticks.length === 0"
