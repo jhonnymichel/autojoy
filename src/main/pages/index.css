@@ -50,11 +50,11 @@ p {
 
 :root {
   /* no --alpha() here: it compiles to color-mix(), which Electron 29 can't animate */
-  --blink-color: oklch(86.9% 0.005 56.366 / 25%); /* stone-300 */
-  --focus-ring-color: var(--color-indigo-600);
+  --blink-color: oklch(86.9% 0.005 56.366 / 25%);
+  --focus-ring-color: var(--color-teal-600);
 
   @variant dark {
-    --blink-color: oklch(35.9% 0.144 278.697 / 25%); /* indigo-900 */
+    --blink-color: oklch(35.9% 0.144 278.697 / 25%);
     --focus-ring-color: var(--color-indigo-500);
   }
 }
