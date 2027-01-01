@@ -3,40 +3,45 @@
     <MessageBanner
       v-if="storeState.steamInputNoticeDismissed === false"
       level="warning"
+      :actions="[
+        {
+          text: showInstructions ? 'Hide Instructions' : 'Show Me How',
+          onClick: toggleInstructions,
+        },
+        { text: 'Got it', onClick: dismissSteamInputNotice },
+      ]"
     >
       <template #title>Disable Steam Input</template>
       <template #content>
-        <p>
+        <p class="text-inherit!">
           If you open games through Steam, make sure to disable Steam Input for
           games you want autojoy to work with.
         </p>
-        <ActionButton @click="toggleInstructions()">
-          {{ showInstructions ? "Hide Instructions" : "Show Me How" }}
-        </ActionButton>
-        <ActionButton secondary @click="dismissSteamInputNotice()">
-          Got it
-        </ActionButton>
       </template>
       <template #footer>
-        <HowToAccordion :src="disableSteamVideo" :open="showInstructions" />
+        <HowToAccordion
+          class="mt-6"
+          :src="disableSteamVideo"
+          :open="showInstructions"
+        />
       </template>
     </MessageBanner>
     <template v-if="platform === 'linux'">
       <MessageBanner
         v-if="storeState.serverStatus === 'pending-install'"
         level="danger"
+        :actions="[
+          { text: 'Manage Service', onClick: () => router.push('/service') },
+        ]"
       >
         <template #title
           >Joystick backend service installation pending
         </template>
         <template #content>
-          <p>
+          <p class="text-inherit!">
             AutoJoy won't work without the joystick backend service. Go to the
             Service menu to complete the installation.
           </p>
-          <ActionButton @click="router.push('/service')">
-            Manage Service
-          </ActionButton>
         </template>
       </MessageBanner>
       <MessageBanner
@@ -45,16 +50,16 @@
           storeState.serverStatus !== 'restarting'
         "
         level="warning"
+        :actions="[
+          { text: 'Manage Service', onClick: () => router.push('/service') },
+        ]"
       >
         <template #title>Joystick backend service is not running </template>
         <template #content>
-          <p>
+          <p class="text-inherit!">
             AutoJoy won't work without the joystick backend service. Go to the
             Service menu to start it.
           </p>
-          <ActionButton @click="router.push('/service')">
-            Manage Service
-          </ActionButton>
         </template>
       </MessageBanner>
     </template>
@@ -62,26 +67,29 @@
       <MessageBanner
         v-if="storeState.serverStatus === 'crashed'"
         level="danger"
+        :actions="[{ text: 'Open Help', onClick: () => router.push('/help') }]"
       >
         <template #title>Joystick backend crashed </template>
         <template #content>
-          <p>
+          <p class="text-inherit!">
             The joystick backend is a subprocess that AutoJoy depends on to
             work. Restart autojoy (exit from the tray). if the message persists,
             report a bug from the Help menu.
           </p>
-          <ActionButton @click="router.push('/help')">Open Help </ActionButton>
         </template>
       </MessageBanner>
     </template>
-    <MessageBanner v-if="allPathsEmpty" level="warning">
+    <MessageBanner
+      v-if="allPathsEmpty"
+      level="warning"
+      :actions="[{ text: 'Set Paths', onClick: () => router.push('/paths') }]"
+    >
       <template #title>Paths not set</template>
       <template #content>
-        <p>
+        <p class="text-inherit!">
           No path to emulator or game is provided. Go to the paths menu to
           choose what software you want Autojoy to integrate with.
         </p>
-        <ActionButton @click="router.push('/paths')"> Set Paths </ActionButton>
       </template>
     </MessageBanner>
 

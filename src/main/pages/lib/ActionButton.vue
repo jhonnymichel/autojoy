@@ -1,6 +1,6 @@
 <template>
   <button
-    class="inline-flex items-center gap-x-2 rounded-md bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-500 focus-ring dark:bg-indigo-500 dark:shadow-none dark:hover:bg-indigo-400"
+    class="inline-flex whitespace-nowrap items-center gap-x-2 rounded-md bg-teal-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-teal-500 focus-ring dark:bg-indigo-500 dark:shadow-none dark:hover:bg-indigo-400"
     :class="{
       'bg-white! text-gray-900! inset-ring inset-ring-gray-300 hover:bg-gray-50! dark:bg-white/10! dark:text-white! dark:shadow-none! dark:inset-ring-white/5! dark:hover:bg-white/20!':
         secondary && !error,
